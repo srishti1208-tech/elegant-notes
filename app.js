@@ -2,6 +2,7 @@ const CATS={Personal:'#c2693f',Work:'#4f7cac',Ideas:'#c9a227',Study:'#5b9a6e',Jo
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={
+  //local storage: accessing browser storage directly through browser 
   get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 };
