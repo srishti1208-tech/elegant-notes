@@ -23,12 +23,18 @@ function boot(){
   if(u){S.user={email:em,name:u.name};S.notes=store.get('eno_notes_'+em,[])}
   render();
 }
+//for email authentication
+function isValidEmail(email){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+}
 async function auth(e){
   e.preventDefault();
   const f=new FormData(e.target),email=f.get('email').trim().toLowerCase(),pw=f.get('pw'),name=(f.get('name')||'').trim();
   const all=users(),h=await hash(pw);
   if(S.mode==='signup'){
     if(!name||!email||pw.length<6){S.err='Add your name, an email, and a password of 6+ characters.';return render()}
+    //email authentication
+    if(!isValidEmail(email)){S.err='Enter a valid email, like name@example.com.';return render()}
     if(all[email]){S.err='An account with that email already exists.';return render()}
     all[email]={name,hash:h};saveUsers(all);
   }else if(!all[email]||all[email].hash!==h){S.err='Email or password doesn’t match.';return render()}
